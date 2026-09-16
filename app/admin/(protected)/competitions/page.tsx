@@ -8,6 +8,7 @@ const CATEGORY_SUGGESTIONS = [
   "Universitaire",
   "Quartier",
   "Municipal",
+  "Diaspora",
 ];
 
 const FORMATS = [
