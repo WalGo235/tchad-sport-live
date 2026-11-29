@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SocialLinks from "@/components/SocialLinks";
 
 export const metadata: Metadata = {
   title: "Nous contacter — TchadSportLive",
@@ -19,6 +20,9 @@ export default function ContactPage() {
       >
         contact@tchadsportlive.com
       </a>
+
+      <h2 className="font-display text-2xl tracking-wide mt-12 mb-4">SUIS-NOUS</h2>
+      <SocialLinks variant="contact" />
     </section>
   );
 }
