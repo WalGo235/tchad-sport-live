@@ -42,16 +42,25 @@ function echapperHtml(texte: string): string {
 async function envoyerTelegram(texte: string) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!botToken || !chatId) return; // pas configuré → on ignore silencieusement
+  if (!botToken || !chatId) {
+    console.warn('Telegram non configuré : variables manquantes');
+    return;
+  }
 
   try {
-    await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+    const reponse = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chatId, text: texte, parse_mode: 'HTML' }),
     });
-  } catch {
+    if (!reponse.ok) {
+      // Telegram a répondu mais refusé le message (mauvais chat, bot retiré, jeton changé...)
+      const detail = await reponse.text();
+      console.error('Telegram a refusé le message :', reponse.status, detail);
+    }
+  } catch (erreur) {
     // une notif Telegram ratée ne doit jamais faire échouer la mise à jour du score
+    console.error('Telegram injoignable :', erreur instanceof Error ? erreur.message : 'erreur inconnue');
   }
 }
 
